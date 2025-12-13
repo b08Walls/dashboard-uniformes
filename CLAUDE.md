@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Dashboard for school uniform management system (Sistema de Uniformes). Fresh Next.js 16 project with App Router pattern.
+Dashboard for school uniform management system (Sistema de Uniformes). Next.js 16 project with App Router pattern. The UI is in Spanish.
 
 ## Development Commands
 
@@ -19,17 +19,33 @@ npm run lint     # Run ESLint
 
 - **Framework**: Next.js 16 with App Router (`app/` directory)
 - **Language**: TypeScript (strict mode)
-- **Styling**: Tailwind CSS v4 with `@tailwindcss/postcss`
-- **Fonts**: Geist Sans and Geist Mono via `next/font`
+- **Styling**: Tailwind CSS v4 with `@tailwindcss/postcss`, shadcn/ui components
+- **State**: Redux Toolkit (`lib/store/`)
+- **Forms**: React Hook Form with Zod validation
 - **React**: React 19
 
 ## Architecture
 
-- Uses Next.js App Router pattern with `app/` directory structure
-- Path alias `@/*` maps to project root
-- Global styles in `app/globals.css` using Tailwind CSS v4 `@import "tailwindcss"` syntax
-- Dark mode support via `prefers-color-scheme` media query
-- CSS custom properties for theme colors (`--background`, `--foreground`)
+### Route Structure
+- `app/(admin)/` - Authenticated admin routes (dashboard, escuelas, productos, tallas, sucursales, inventarios, pedidos, usuarios)
+- `app/(auth)/` - Authentication routes (login)
+- Route groups use shared layouts
+
+### State Management
+Redux store in `lib/store/` with slices per domain:
+- `authSlice` - User authentication state
+- `escuelasSlice` - Schools management
+- `productosSlice` - Products catalog
+- `tallasSlice` - Sizes
+- `sucursalesSlice` - Branches
+- `inventariosSlice` - Inventory
+- `pedidosSlice` - Orders
+- `usuariosSlice` - Internal users
+
+Use typed hooks from `lib/store/hooks.ts`: `useAppDispatch`, `useAppSelector`
+
+### Path Alias
+`@/*` maps to project root (e.g., `@/components/ui/button`, `@/lib/store`)
 
 ## Requirements Documentation
 
